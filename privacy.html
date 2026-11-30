@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Informativa Privacy e Condizioni d'Uso - WhichFood</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.6;
+      color: #1f2937;
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 24px 16px;
+      background-color: #f9fafb;
+    }
+    .card {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 28px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    }
+    h1 {
+      font-size: 1.6rem;
+      color: #111827;
+      margin-top: 0;
+      border-bottom: 2px solid #10b981;
+      padding-bottom: 10px;
+    }
+    h2 {
+      font-size: 1.15rem;
+      color: #065f46;
+      margin-top: 24px;
+    }
+    ul {
+      padding-left: 20px;
+    }
+    li {
+      margin-bottom: 8px;
+    }
+    .meta {
+      background-color: #ecfdf5;
+      border-left: 4px solid #10b981;
+      padding: 12px 16px;
+      border-radius: 6px;
+      margin-bottom: 20px;
+      font-size: 0.95rem;
+    }
+    a {
+      color: #059669;
+      word-break: break-all;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Informativa sulla Privacy e Condizioni d'Uso – WhichFood</h1>
+    <p><em>Ultimo aggiornamento: Novembre 2026</em></p>
+
+    <div class="meta">
+      <strong>Titolare del Trattamento / Sviluppatore:</strong> Simone Corsi<br />
+      <strong>Contatto per la privacy:</strong> simcor.dev@gmail.com
+    </div>
+
+    <h2>1. Privacy, Memoria Locale e Infrastruttura AI</h2>
+    <p>
+      Tutti i dati inseriti nell'applicazione <strong>WhichFood</strong> (foto dei piatti, diari alimentari, profilo corporeo, file di backup cifrati ed eventuali referti clinici) sono memorizzati <strong>esclusivamente nella memoria locale del dispositivo</strong> (<code>LocalStorage</code> / <code>IndexedDB</code>) dell'utente. I dati nel diario vengono cancellati automaticamente dopo <strong>24 ore (piano FREE)</strong> o <strong>7 giorni (piano PREMIUM)</strong>, oppure possono essere eliminati manualmente dall'utente in qualsiasi momento tramite la pulizia dei dati o la disinstallazione dell'app. Nessun dato personale o sanitario viene salvato su database remoti proprietari.
+    </p>
+    <ul>
+      <li>
+        <strong>Elaborazione AI e Infrastruttura:</strong> Per la sola generazione delle analisi nutrizionali ed estrazione dei valori dei referti, le immagini e i dati testuali strettamente necessari vengono trasmessi in forma cifrata (protocollo HTTPS/TLS) attraverso un server intermediario (ospitato su infrastruttura Cloudflare, Render o Vercel in base alla configurazione attiva) verso le API di Google AI (Gemini).
+      </li>
+      <li>
+        <strong>Assenza di conservazione e addestramento:</strong> Il server intermediario agisce esclusivamente come ponte tecnico in tempo reale (elaborazione effimera in memoria volatile) e non registra nei log di sistema il contenuto delle richieste o delle immagini. Il servizio di intelligenza artificiale è configurato con piano commerciale che esclude l'utilizzo dei dati inviati per l'addestramento dei modelli AI.
+      </li>
+      <li>
+        <strong>Accesso a Fotocamera e Galleria:</strong> L'app richiede l'accesso alla fotocamera e/o alla galleria del dispositivo al solo scopo di acquisire le foto dei piatti o i documenti clinici che l'utente sceglie volontariamente di analizzare.
+      </li>
+      <li>
+        <strong>Statistiche anonime aggregate:</strong> L'applicazione può raccogliere esclusivamente conteggi numerici aggregati e completamente anonimi (privi di indirizzi IP, cookie o identificativi del dispositivo) relativi all'interazione con le funzionalità dell'app (ad esempio il conteggio anonimo dell'interesse verso il piano Premium) al solo fine di valutare il miglioramento del servizio.
+      </li>
+    </ul>
+
+    <h2>2. Liberatoria Medica e Finalità dell'App</h2>
+    <p>
+      WhichFood è uno strumento esclusivamente informativo ed educativo basato su stime elaborate da intelligenza artificiale. I contenuti, i calcoli calorici, i macronutrienti e i suggerimenti generati dall'applicazione non costituiscono parere medico, diagnosi, prescrizione o trattamento sanitario, né sostituiscono in alcun modo la consulenza di un medico qualificato, nutrizionista o dietologo. Prima di apportare modifiche significative alla propria dieta o regime alimentare, si raccomanda di consultare sempre un professionista sanitario.
+    </p>
+
+    <h2>3. Allergie, Intolleranze ed Esonero di Responsabilità</h2>
+    <p>
+      L'intelligenza artificiale analizza le immagini tramite stime visive e <strong>non è in grado di rilevare con certezza</strong> ingredienti nascosti, contaminazioni crociate, allergeni, né di garantire la sicurezza rispetto ad allergie, intolleranze alimentari, celiachia o patologie mediche specifiche dell'utente. L'utente è l'unico responsabile della verifica degli ingredienti consumati ed esonera espressamente lo sviluppatore e la piattaforma da qualsiasi responsabilità civile, medica o legale derivante dall'uso o dall'affidamento sulle informazioni nutrizionali fornite dall'applicazione.
+    </p>
+
+    <h2>4. Riferimenti ai Fornitori Terzi (Sub-responsabili)</h2>
+    <p>
+      Per maggiori dettagli sulle policy di sicurezza e trattamento dei dati adottate dalle infrastrutture tecniche utilizzate dall'app per l'instradamento e l'elaborazione AI, è possibile consultare le rispettive informative ufficiali:
+    </p>
+    <ul>
+      <li><strong>Google AI (Gemini API – Termini di servizio e uso dei dati):</strong> <a href="https://google.dev" target="_blank" rel="noopener noreferrer">https://google.dev</a></li>
+      <li><strong>Google (Privacy Policy generale):</strong> <a href="https://google.com" target="_blank" rel="noopener noreferrer">https://google.com</a></li>
+      <li><strong>Cloudflare (Privacy Policy):</strong> <a href="https://cloudflare.com" target="_blank" rel="noopener noreferrer">https://cloudflare.com</a></li>
+      <li><strong>Render (Privacy Policy):</strong> <a href="https://render.com" target="_blank" rel="noopener noreferrer">https://render.com</a></li>
+      <li><strong>Vercel (Privacy Policy):</strong> <a href="https://vercel.com" target="_blank" rel="noopener noreferrer">https://vercel.com</a></li>
+    </ul>
+
+    <h2>5. Diritti dell'Utente (GDPR)</h2>
+    <p>
+      Poiché tutti i dati personali e sanitari risiedono esclusivamente nella memoria locale del dispositivo dell'utente e vengono elaborati in tempo reale senza archiviazione remota, l'utente mantiene il pieno controllo diretto sulle proprie informazioni e può esercitare il diritto alla cancellazione in qualsiasi momento eliminando i dati dell'app o disinstallandola. Per qualsiasi richiesta o chiarimento è possibile contattare il Titolare all'indirizzo email indicato in intestazione.
+    </p>
+  </div>
+</body>
+</html>
