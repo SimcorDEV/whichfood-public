@@ -5,38 +5,91 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Informativa Privacy e Condizioni d'Uso - WhichFood</title>
   <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      line-height: 1.6;
+      line-height: 1.65;
       color: #1f2937;
-      max-width: 800px;
+      max-width: 820px;
       margin: 0 auto;
-      padding: 24px 16px;
+      padding: 24px 16px 64px;
       background-color: #f9fafb;
     }
     .card {
       background: #ffffff;
-      border-radius: 12px;
-      padding: 28px;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+      border-radius: 14px;
+      padding: 32px 28px;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+    }
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid #e5e7eb;
+    }
+    .lang-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .lang-btn {
+      padding: 6px 13px;
+      border-radius: 20px;
+      border: 1.5px solid #d1d5db;
+      background: #f9fafb;
+      color: #374151;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .lang-btn.active {
+      background: #10b981;
+      border-color: #10b981;
+      color: #ffffff;
+    }
+    .home-link {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #059669;
+      text-decoration: none;
+    }
+    .home-link:hover {
+      text-decoration: underline;
     }
     h1 {
       font-size: 1.6rem;
       color: #111827;
-      margin-top: 0;
+      margin-bottom: 6px;
       border-bottom: 2px solid #10b981;
       padding-bottom: 10px;
+    }
+    .updated {
+      font-size: 0.9rem;
+      color: #6b7280;
+      margin-bottom: 18px;
     }
     h2 {
       font-size: 1.15rem;
       color: #065f46;
-      margin-top: 24px;
+      margin-top: 26px;
+      margin-bottom: 10px;
+    }
+    p {
+      margin-bottom: 12px;
+      font-size: 0.98rem;
     }
     ul {
       padding-left: 20px;
+      margin-bottom: 14px;
     }
     li {
       margin-bottom: 8px;
+      font-size: 0.98rem;
     }
     .meta {
       background-color: #ecfdf5;
@@ -48,65 +101,375 @@
     }
     a {
       color: #059669;
-      word-break: break-all;
+      word-break: break-word;
+    }
+    .section-lang { display: none; }
+    .section-lang.active { display: block; }
+    footer {
+      margin-top: 36px;
+      padding-top: 18px;
+      border-top: 1px solid #e5e7eb;
+      font-size: 13px;
+      color: #6b7280;
+      text-align: center;
     }
   </style>
 </head>
 <body>
   <div class="card">
-    <h1>Informativa sulla Privacy e Condizioni d'Uso – WhichFood</h1>
-    <p><em>Ultimo aggiornamento: Novembre 2026</em></p>
-
-    <div class="meta">
-      <strong>Titolare del Trattamento / Sviluppatore:</strong> Simone Corsi<br />
-      <strong>Contatto per la privacy:</strong> simcor.dev@gmail.com
+    <div class="top-bar">
+      <div class="lang-bar">
+        <button class="lang-btn active" onclick="setLang('it', this)">IT</button>
+        <button class="lang-btn" onclick="setLang('en', this)">EN</button>
+        <button class="lang-btn" onclick="setLang('es', this)">ES</button>
+        <button class="lang-btn" onclick="setLang('fr', this)">FR</button>
+        <button class="lang-btn" onclick="setLang('de', this)">DE</button>
+      </div>
+      <a class="home-link" href="./index.html">WhichFood Home &amp; Terms &rarr;</a>
     </div>
 
-    <h2>1. Privacy, Memoria Locale e Infrastruttura AI</h2>
-    <p>
-      Tutti i dati inseriti nell'applicazione <strong>WhichFood</strong> (foto dei piatti, diari alimentari, profilo corporeo, file di backup cifrati ed eventuali referti clinici) sono memorizzati <strong>esclusivamente nella memoria locale del dispositivo</strong> (<code>LocalStorage</code> / <code>IndexedDB</code>) dell'utente. I dati nel diario vengono cancellati automaticamente dopo <strong>24 ore (piano FREE)</strong> o <strong>7 giorni (piano PREMIUM)</strong>, oppure possono essere eliminati manualmente dall'utente in qualsiasi momento tramite la pulizia dei dati o la disinstallazione dell'app. Nessun dato personale o sanitario viene salvato su database remoti proprietari.
-    </p>
-    <ul>
-      <li>
-        <strong>Elaborazione AI e Infrastruttura:</strong> Per la sola generazione delle analisi nutrizionali ed estrazione dei valori dei referti, le immagini e i dati testuali strettamente necessari vengono trasmessi in forma cifrata (protocollo HTTPS/TLS) attraverso un server intermediario (ospitato su infrastruttura Cloudflare, Render o Vercel in base alla configurazione attiva) verso le API di Google AI (Gemini).
-      </li>
-      <li>
-        <strong>Assenza di conservazione e addestramento:</strong> Il server intermediario agisce esclusivamente come ponte tecnico in tempo reale (elaborazione effimera in memoria volatile) e non registra nei log di sistema il contenuto delle richieste o delle immagini. Il servizio di intelligenza artificiale è configurato con piano commerciale che esclude l'utilizzo dei dati inviati per l'addestramento dei modelli AI.
-      </li>
-      <li>
-        <strong>Accesso a Fotocamera e Galleria:</strong> L'app richiede l'accesso alla fotocamera e/o alla galleria del dispositivo al solo scopo di acquisire le foto dei piatti o i documenti clinici che l'utente sceglie volontariamente di analizzare.
-      </li>
-      <li>
-        <strong>Statistiche anonime aggregate:</strong> L'applicazione può raccogliere esclusivamente conteggi numerici aggregati e completamente anonimi (privi di indirizzi IP, cookie o identificativi del dispositivo) relativi all'interazione con le funzionalità dell'app (ad esempio il conteggio anonimo dell'interesse verso il piano Premium) al solo fine di valutare il miglioramento del servizio.
-      </li>
-    </ul>
+    <!-- ITALIANO -->
+    <div id="lang-it" class="section-lang active">
+      <h1>Informativa sulla Privacy e Condizioni d'Uso – WhichFood</h1>
+      <p class="updated"><em>Ultimo aggiornamento: Dicembre 2026</em></p>
+      <div class="meta">
+        <strong>Titolare del Trattamento / Sviluppatore:</strong> Simona Massaroni<br />
+        <strong>Contatto per la privacy:</strong> <a href="mailto:simcor.dev@gmail.com">simcor.dev@gmail.com</a>
+      </div>
 
-    <h2>2. Liberatoria Medica e Finalità dell'App</h2>
-    <p>
-      WhichFood è uno strumento esclusivamente informativo ed educativo basato su stime elaborate da intelligenza artificiale. I contenuti, i calcoli calorici, i macronutrienti e i suggerimenti generati dall'applicazione non costituiscono parere medico, diagnosi, prescrizione o trattamento sanitario, né sostituiscono in alcun modo la consulenza di un medico qualificato, nutrizionista o dietologo. Prima di apportare modifiche significative alla propria dieta o regime alimentare, si raccomanda di consultare sempre un professionista sanitario.
-    </p>
+      <h2>1. Privacy, Memoria Locale e Infrastruttura AI</h2>
+      <p>
+        Tutti i dati inseriti nell'applicazione <strong>WhichFood</strong> (foto dei piatti, diari alimentari, profilo corporeo, file di backup cifrati ed eventuali referti clinici) sono memorizzati <strong>esclusivamente nella memoria locale del dispositivo</strong> (<code>LocalStorage</code> / <code>IndexedDB</code>) dell'utente. I dati nel diario vengono cancellati automaticamente dopo <strong>24 ore (piano FREE)</strong> o <strong>7 giorni (piano PREMIUM)</strong>, oppure possono essere eliminati manualmente dall'utente in qualsiasi momento tramite la pulizia dei dati o la disinstallazione dell'app. Nessun dato personale o sanitario viene salvato su database remoti proprietari.
+      </p>
+      <ul>
+        <li>
+          <strong>Elaborazione AI e Infrastruttura:</strong> Per la sola generazione delle analisi nutrizionali ed estrazione dei valori dei referti, le immagini e i dati testuali strettamente necessari vengono trasmessi in forma cifrata (protocollo HTTPS/TLS) attraverso un server intermediario (ospitato su infrastruttura Cloudflare, Render o Vercel in base alla configurazione attiva) verso le API di Google AI (Gemini).
+        </li>
+        <li>
+          <strong>Assenza di conservazione e addestramento:</strong> Il server intermediario agisce esclusivamente come ponte tecnico in tempo reale (elaborazione effimera in memoria volatile) e non registra nei log di sistema il contenuto delle richieste o delle immagini. Il servizio di intelligenza artificiale è configurato con piano commerciale che esclude l'utilizzo dei dati inviati per l'addestramento dei modelli AI.
+        </li>
+        <li>
+          <strong>Accesso a Fotocamera e Galleria:</strong> L'app richiede l'accesso alla fotocamera e/o alla galleria del dispositivo al solo scopo di acquisire le foto dei piatti o i documenti clinici che l'utente sceglie volontariamente di analizzare.
+        </li>
+        <li>
+          <strong>Statistiche anonime aggregate:</strong> L'applicazione può raccogliere esclusivamente conteggi numerici aggregati e completamente anonimi (privi di indirizzi IP, cookie o identificativi del dispositivo) relativi all'interazione con le funzionalità dell'app al solo fine di valutare il miglioramento del servizio.
+        </li>
+      </ul>
 
-    <h2>3. Allergie, Intolleranze ed Esonero di Responsabilità</h2>
-    <p>
-      L'intelligenza artificiale analizza le immagini tramite stime visive e <strong>non è in grado di rilevare con certezza</strong> ingredienti nascosti, contaminazioni crociate, allergeni, né di garantire la sicurezza rispetto ad allergie, intolleranze alimentari, celiachia o patologie mediche specifiche dell'utente. L'utente è l'unico responsabile della verifica degli ingredienti consumati ed esonera espressamente lo sviluppatore e la piattaforma da qualsiasi responsabilità civile, medica o legale derivante dall'uso o dall'affidamento sulle informazioni nutrizionali fornite dall'applicazione.
-    </p>
+      <h2>2. Gestione dei Pagamenti e Abbonamenti (Paddle.com)</h2>
+      <p>
+        Gli abbonamenti al piano <strong>WhichFood PREMIUM</strong> (Trimestrale o Annuale) sono gestiti tramite <strong>Paddle.com Market Limited</strong>, che agisce in qualità di <em>Merchant of Record</em> e rivenditore autorizzato. Paddle gestisce in modo sicuro l'elaborazione dei pagamenti, la fatturazione, gli adempimenti fiscali (IVA/Sales Tax), i rinnovi automatici e gli eventuali rimborsi.
+      </p>
+      <ul>
+        <li>WhichFood non raccoglie, non visualizza e non memorizza numeri di carte di credito o dati bancari dell'utente.</li>
+        <li>L'utente può gestire o disdire l'abbonamento in qualsiasi momento tramite il link presente nella ricevuta email inviata da Paddle oppure contattando il supporto.</li>
+      </ul>
 
-    <h2>4. Riferimenti ai Fornitori Terzi (Sub-responsabili)</h2>
-    <p>
-      Per maggiori dettagli sulle policy di sicurezza e trattamento dei dati adottate dalle infrastrutture tecniche utilizzate dall'app per l'instradamento e l'elaborazione AI, è possibile consultare le rispettive informative ufficiali:
-    </p>
-    <ul>
-      <li><strong>Google AI (Gemini API – Termini di servizio e uso dei dati):</strong> <a href="https://google.dev" target="_blank" rel="noopener noreferrer">https://google.dev</a></li>
-      <li><strong>Google (Privacy Policy generale):</strong> <a href="https://google.com" target="_blank" rel="noopener noreferrer">https://google.com</a></li>
-      <li><strong>Cloudflare (Privacy Policy):</strong> <a href="https://cloudflare.com" target="_blank" rel="noopener noreferrer">https://cloudflare.com</a></li>
-      <li><strong>Render (Privacy Policy):</strong> <a href="https://render.com" target="_blank" rel="noopener noreferrer">https://render.com</a></li>
-      <li><strong>Vercel (Privacy Policy):</strong> <a href="https://vercel.com" target="_blank" rel="noopener noreferrer">https://vercel.com</a></li>
-    </ul>
+      <h2>3. Liberatoria Medica e Finalità dell'App</h2>
+      <p>
+        WhichFood è uno strumento esclusivamente informativo ed educativo basato su stime elaborate da intelligenza artificiale. I contenuti, i calcoli calorici, i macronutrienti e i suggerimenti generati dall'applicazione non costituiscono parere medico, diagnosi, prescrizione o trattamento sanitario, né sostituiscono in alcun modo la consulenza di un medico qualificato, nutrizionista o dietologo. Prima di apportare modifiche significative alla propria dieta o regime alimentare, si raccomanda di consultare sempre un professionista sanitario.
+      </p>
 
-    <h2>5. Diritti dell'Utente (GDPR)</h2>
-    <p>
-      Poiché tutti i dati personali e sanitari risiedono esclusivamente nella memoria locale del dispositivo dell'utente e vengono elaborati in tempo reale senza archiviazione remota, l'utente mantiene il pieno controllo diretto sulle proprie informazioni e può esercitare il diritto alla cancellazione in qualsiasi momento eliminando i dati dell'app o disinstallandola. Per qualsiasi richiesta o chiarimento è possibile contattare il Titolare all'indirizzo email indicato in intestazione.
-    </p>
+      <h2>4. Allergie, Intolleranze ed Esonero di Responsabilità</h2>
+      <p>
+        L'intelligenza artificiale analizza le immagini tramite stime visive e <strong>non è in grado di rilevare con certezza</strong> ingredienti nascosti, contaminazioni crociate, allergeni, né di garantire la sicurezza rispetto ad allergie, intolleranze alimentari, celiachia o patologie mediche specifiche dell'utente. L'utente è l'unico responsabile della verifica degli ingredienti consumati ed esonera espressamente lo sviluppatore e la piattaforma da qualsiasi responsabilità civile, medica o legale derivante dall'uso o dall'affidamento sulle informazioni nutrizionali fornite dall'applicazione.
+      </p>
+
+      <h2>5. Riferimenti ai Fornitori Terzi (Sub-responsabili)</h2>
+      <p>
+        Per maggiori dettagli sulle policy di sicurezza e trattamento dei dati adottate dai fornitori tecnici e di pagamento utilizzati dall'app, è possibile consultare le rispettive informative ufficiali:
+      </p>
+      <ul>
+        <li><strong>Paddle.com (Merchant of Record – Pagamenti e Abbonamenti):</strong> <a href="https://www.paddle.com/legal/privacy" target="_blank" rel="noopener noreferrer">https://www.paddle.com/legal/privacy</a></li>
+        <li><strong>Google AI (Gemini API – Termini di servizio e uso dei dati):</strong> <a href="https://ai.google.dev/gemini-api/terms" target="_blank" rel="noopener noreferrer">https://ai.google.dev/gemini-api/terms</a></li>
+        <li><strong>Google (Privacy Policy generale):</strong> <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">https://policies.google.com/privacy</a></li>
+        <li><strong>Cloudflare (Privacy Policy):</strong> <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer">https://www.cloudflare.com/privacypolicy/</a></li>
+        <li><strong>Render (Privacy Policy):</strong> <a href="https://render.com/privacy" target="_blank" rel="noopener noreferrer">https://render.com/privacy</a></li>
+        <li><strong>Vercel (Privacy Policy):</strong> <a href="https://vercel.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer">https://vercel.com/legal/privacy-policy</a></li>
+      </ul>
+
+      <h2>6. Diritti dell'Utente (GDPR)</h2>
+      <p>
+        Poiché tutti i dati personali e sanitari risiedono esclusivamente nella memoria locale del dispositivo dell'utente e vengono elaborati in tempo reale senza archiviazione remota, l'utente mantiene il pieno controllo diretto sulle proprie informazioni e può esercitare il diritto alla cancellazione in qualsiasi momento eliminando i dati dell'app o svuotando la memoria del browser. Per qualsiasi richiesta o chiarimento è possibile contattare il Titolare all'indirizzo email indicato in intestazione.
+      </p>
+    </div>
+
+    <!-- ENGLISH -->
+    <div id="lang-en" class="section-lang">
+      <h1>Privacy Policy &amp; Terms of Use – WhichFood</h1>
+      <p class="updated"><em>Last updated: December 2026</em></p>
+      <div class="meta">
+        <strong>Data Controller / Developer:</strong> Simona Massaroni<br />
+        <strong>Privacy Contact:</strong> <a href="mailto:simcor.dev@gmail.com">simcor.dev@gmail.com</a>
+      </div>
+
+      <h2>1. Privacy, Local Storage &amp; AI Infrastructure</h2>
+      <p>
+        All data entered into the <strong>WhichFood</strong> application (meal photos, food diaries, body profile, encrypted backup files, and clinical lab reports) is stored <strong>exclusively in the local storage of your device</strong> (<code>LocalStorage</code> / <code>IndexedDB</code>). Diary entries are automatically deleted after <strong>24 hours (FREE plan)</strong> or <strong>7 days (PREMIUM plan)</strong>, or can be manually erased by the user at any time via data cleanup or clearing browser storage. No personal or health data is saved on proprietary remote databases.
+      </p>
+      <ul>
+        <li>
+          <strong>AI Processing &amp; Infrastructure:</strong> Solely for generating nutritional analyses and extracting values from lab reports, the strictly necessary images and text data are transmitted over an encrypted connection (HTTPS/TLS) via a proxy server (hosted on Cloudflare, Render, or Vercel depending on active configuration) to Google AI (Gemini) APIs.
+        </li>
+        <li>
+          <strong>No Retention or Model Training:</strong> The proxy server acts strictly as a real-time technical bridge (ephemeral volatile memory processing) and does not log request contents or images. The AI service is configured under terms that exclude submitted data from being used to train AI models.
+        </li>
+        <li>
+          <strong>Camera &amp; Gallery Access:</strong> The app requests access to your device's camera and/or gallery solely to capture meal photos or clinical documents that you voluntarily choose to analyze.
+        </li>
+        <li>
+          <strong>Anonymous Aggregated Statistics:</strong> The application may collect strictly aggregated, anonymous numerical counts (free of IP addresses, cookies, or personal identifiers) regarding feature interactions solely to evaluate and improve the service.
+        </li>
+      </ul>
+
+      <h2>2. Payment Processing &amp; Subscriptions (Paddle.com)</h2>
+      <p>
+        Subscriptions to the <strong>WhichFood PREMIUM</strong> plan (Quarterly or Annual) are processed through <strong>Paddle.com Market Limited</strong>, acting as our <em>Merchant of Record</em> and authorized reseller. Paddle securely handles payment processing, invoicing, tax compliance (VAT/Sales Tax), automatic renewals, and refunds.
+      </p>
+      <ul>
+        <li>WhichFood does not collect, view, or store credit card numbers or banking details.</li>
+        <li>You can manage or cancel your subscription at any time via the link provided in your Paddle email receipt or by contacting support.</li>
+      </ul>
+
+      <h2>3. Medical Disclaimer &amp; App Purpose</h2>
+      <p>
+        WhichFood is an informational and educational tool based on AI-generated estimates. The content, calorie calculations, macronutrients, and suggestions provided do not constitute medical advice, diagnosis, prescription, or healthcare treatment, nor do they replace consultation with a qualified physician, nutritionist, or dietitian. Always consult a healthcare professional before making significant changes to your diet.
+      </p>
+
+      <h2>4. Allergies, Intolerances &amp; Liability Disclaimer</h2>
+      <p>
+        Artificial intelligence analyzes images through visual estimates and <strong>cannot reliably detect</strong> hidden ingredients, cross-contamination, or allergens, nor guarantee safety regarding food allergies, intolerances, celiac disease, or specific medical conditions. Users are solely responsible for verifying the ingredients they consume and expressly release the developer from any civil, medical, or legal liability arising from reliance on the nutritional information provided.
+      </p>
+
+      <h2>5. Third-Party Providers (Sub-processors)</h2>
+      <p>
+        For further details on the security and data processing policies adopted by the technical and payment providers used by the app, please review their official policies:
+      </p>
+      <ul>
+        <li><strong>Paddle.com (Merchant of Record – Payments &amp; Subscriptions):</strong> <a href="https://www.paddle.com/legal/privacy" target="_blank" rel="noopener noreferrer">https://www.paddle.com/legal/privacy</a></li>
+        <li><strong>Google AI (Gemini API – Terms of Service):</strong> <a href="https://ai.google.dev/gemini-api/terms" target="_blank" rel="noopener noreferrer">https://ai.google.dev/gemini-api/terms</a></li>
+        <li><strong>Google (General Privacy Policy):</strong> <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">https://policies.google.com/privacy</a></li>
+        <li><strong>Cloudflare (Privacy Policy):</strong> <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer">https://www.cloudflare.com/privacypolicy/</a></li>
+        <li><strong>Render (Privacy Policy):</strong> <a href="https://render.com/privacy" target="_blank" rel="noopener noreferrer">https://render.com/privacy</a></li>
+        <li><strong>Vercel (Privacy Policy):</strong> <a href="https://vercel.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer">https://vercel.com/legal/privacy-policy</a></li>
+      </ul>
+
+      <h2>6. User Rights (GDPR)</h2>
+      <p>
+        Since all personal and health data resides exclusively in the local storage of your device and is processed in real time without remote storage, you maintain full direct control over your information and can exercise your right to erasure at any time by clearing app data or browser storage. For any inquiries, please contact the Data Controller at the email address listed above.
+      </p>
+    </div>
+
+    <!-- ESPAÑOL -->
+    <div id="lang-es" class="section-lang">
+      <h1>Política de Privacidad y Condiciones de Uso – WhichFood</h1>
+      <p class="updated"><em>Última actualización: Diciembre 2026</em></p>
+      <div class="meta">
+        <strong>Responsable del Tratamiento / Desarrollador:</strong> Simona Massaroni<br />
+        <strong>Contacto de privacidad:</strong> <a href="mailto:simcor.dev@gmail.com">simcor.dev@gmail.com</a>
+      </div>
+
+      <h2>1. Privacidad, Almacenamiento Local e Infraestructura IA</h2>
+      <p>
+        Todos los datos introducidos en la aplicación <strong>WhichFood</strong> (fotos de platos, diarios alimentarios, perfil corporal, copias de seguridad cifradas e informes clínicos) se almacenan <strong>exclusivamente en la memoria local de su dispositivo</strong> (<code>LocalStorage</code> / <code>IndexedDB</code>). Los datos del diario se eliminan automáticamente tras <strong>24 horas (plan FREE)</strong> o <strong>7 días (plan PREMIUM)</strong>, o pueden ser borrados manualmente en cualquier momento. Ningún dato personal o sanitario se guarda en servidores remotos propios.
+      </p>
+      <ul>
+        <li>
+          <strong>Procesamiento IA e Infraestructura:</strong> Únicamente para generar análisis nutricionales y extraer valores de informes médicos, las imágenes y textos necesarios se transmiten de forma cifrada (HTTPS/TLS) a través de un servidor intermediario (Cloudflare, Render o Vercel) hacia las API de Google AI (Gemini).
+        </li>
+        <li>
+          <strong>Sin conservación ni entrenamiento:</strong> El servidor intermediario actúa exclusivamente como puente técnico en tiempo real y no registra el contenido de las solicitudes ni las imágenes. El servicio de IA excluye el uso de los datos enviados para entrenar modelos.
+        </li>
+        <li>
+          <strong>Acceso a Cámara y Galería:</strong> La aplicación solicita acceso a la cámara o galería únicamente para capturar las fotos de comidas o documentos clínicos que el usuario decida analizar voluntariamente.
+        </li>
+        <li>
+          <strong>Estadísticas anónimas agregadas:</strong> La app puede recopilar conteos numéricos agregados y completamente anónimos (sin direcciones IP ni identificadores personales) sobre el uso de las funciones para mejorar el servicio.
+        </li>
+      </ul>
+
+      <h2>2. Gestión de Pagos y Suscripciones (Paddle.com)</h2>
+      <p>
+        Las suscripciones al plan <strong>WhichFood PREMIUM</strong> (Trimestral o Anual) se gestionan a través de <strong>Paddle.com Market Limited</strong>, que actúa como <em>Merchant of Record</em> y revendedor autorizado. Paddle gestiona de forma segura el procesamiento de pagos, la facturación, los impuestos (IVA/Sales Tax), las renovaciones automáticas y los reembolsos.
+      </p>
+      <ul>
+        <li>WhichFood no recopila, visualiza ni almacena números de tarjetas de crédito ni datos bancarios.</li>
+        <li>El usuario puede gestionar o cancelar su suscripción en cualquier momento desde el enlace incluido en su recibo por correo electrónico de Paddle o contactando con soporte.</li>
+      </ul>
+
+      <h2>3. Exención Médica y Finalidad de la App</h2>
+      <p>
+        WhichFood es una herramienta exclusivamente informativa y educativa basada en estimaciones de inteligencia artificial. Los cálculos calóricos, macronutrientes y sugerencias no constituyen consejo médico, diagnóstico ni tratamiento sanitario, ni sustituyen la consulta con un médico o nutricionista cualificado.
+      </p>
+
+      <h2>4. Alergias, Intolerancias y Exención de Responsabilidad</h2>
+      <p>
+        La inteligencia artificial analiza las imágenes mediante estimaciones visuales y <strong>no puede detectar con certeza</strong> ingredientes ocultos, contaminación cruzada ni alérgenos. El usuario es el único responsable de verificar los ingredientes consumidos y exime al desarrollador de cualquier responsabilidad derivada del uso de la información proporcionada.
+      </p>
+
+      <h2>5. Proveedores Terceros (Subencargados)</h2>
+      <p>
+        Para más detalles sobre las políticas de privacidad de los proveedores técnicos y de pago utilizados por la aplicación:
+      </p>
+      <ul>
+        <li><strong>Paddle.com (Merchant of Record – Pagos y Suscripciones):</strong> <a href="https://www.paddle.com/legal/privacy" target="_blank" rel="noopener noreferrer">https://www.paddle.com/legal/privacy</a></li>
+        <li><strong>Google AI (Gemini API – Condiciones de servicio):</strong> <a href="https://ai.google.dev/gemini-api/terms" target="_blank" rel="noopener noreferrer">https://ai.google.dev/gemini-api/terms</a></li>
+        <li><strong>Google (Política de Privacidad general):</strong> <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">https://policies.google.com/privacy</a></li>
+        <li><strong>Cloudflare (Política de Privacidad):</strong> <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer">https://www.cloudflare.com/privacypolicy/</a></li>
+        <li><strong>Render (Política de Privacidad):</strong> <a href="https://render.com/privacy" target="_blank" rel="noopener noreferrer">https://render.com/privacy</a></li>
+        <li><strong>Vercel (Política de Privacidad):</strong> <a href="https://vercel.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer">https://vercel.com/legal/privacy-policy</a></li>
+      </ul>
+
+      <h2>6. Derechos del Usuario (RGPD)</h2>
+      <p>
+        Dado que todos los datos personales y de salud residen exclusivamente en la memoria local de su dispositivo, usted mantiene el control total sobre ellos y puede eliminarlos en cualquier momento borrando los datos de la app o del navegador. Para cualquier consulta, contacte con el Responsable en el correo indicado arriba.
+      </p>
+    </div>
+
+    <!-- FRANÇAIS -->
+    <div id="lang-fr" class="section-lang">
+      <h1>Politique de Confidentialité et Conditions d'Utilisation – WhichFood</h1>
+      <p class="updated"><em>Dernière mise à jour : Décembre 2026</em></p>
+      <div class="meta">
+        <strong>Responsable du Traitement / Développeur :</strong> Simona Massaroni<br />
+        <strong>Contact confidentialité :</strong> <a href="mailto:simcor.dev@gmail.com">simcor.dev@gmail.com</a>
+      </div>
+
+      <h2>1. Confidentialité, Stockage Local et Infrastructure IA</h2>
+      <p>
+        Toutes les données saisies dans l'application <strong>WhichFood</strong> (photos de plats, journaux alimentaires, profil corporel, sauvegardes chiffrées et bilans cliniques) sont stockées <strong>exclusivement dans la mémoire locale de votre appareil</strong> (<code>LocalStorage</code> / <code>IndexedDB</code>). Les entrées du journal sont supprimées automatiquement après <strong>24 heures (forfait FREE)</strong> ou <strong>7 jours (forfait PREMIUM)</strong>, ou peuvent être effacées manuellement à tout moment. Aucune donnée personnelle ou médicale n'est conservée sur des serveurs distants propriétaires.
+      </p>
+      <ul>
+        <li>
+          <strong>Traitement IA et Infrastructure :</strong> Pour la seule génération des analyses nutritionnelles et l'extraction des valeurs de bilans médicaux, les images et textes nécessaires sont transmis de manière chiffrée (HTTPS/TLS) via un serveur intermédiaire (Cloudflare, Render ou Vercel) vers les API Google AI (Gemini).
+        </li>
+        <li>
+          <strong>Absence de conservation et d'entraînement :</strong> Le serveur intermédiaire agit uniquement comme passerelle technique en temps réel et n'enregistre ni les requêtes ni les images. Le service d'IA exclut l'utilisation des données transmises pour l'entraînement de ses modèles.
+        </li>
+        <li>
+          <strong>Accès à l'appareil photo et à la galerie :</strong> L'application accède à l'appareil photo ou à la galerie uniquement pour capturer les plats ou documents cliniques que vous choisissez volontairement d'analyser.
+        </li>
+        <li>
+          <strong>Statistiques anonymes agrégées :</strong> L'application peut collecter uniquement des compteurs numériques agrégés et totalement anonymes (sans adresse IP ni identifiant personnel) relatifs à l'utilisation des fonctionnalités.
+        </li>
+      </ul>
+
+      <h2>2. Gestion des Paiements et Abonnements (Paddle.com)</h2>
+      <p>
+        Les abonnements au forfait <strong>WhichFood PREMIUM</strong> (Trimestriel ou Annuel) sont gérés via <strong>Paddle.com Market Limited</strong>, agissant en qualité de <em>Merchant of Record</em> et revendeur agréé. Paddle assure de manière sécurisée le traitement des paiements, la facturation, la gestion fiscale (TVA), les renouvellements automatiques et les remboursements.
+      </p>
+      <ul>
+        <li>WhichFood ne collecte, ne consulte et ne conserve aucun numéro de carte bancaire ni donnée financière.</li>
+        <li>Vous pouvez gérer ou résilier votre abonnement à tout moment via le lien figurant dans votre reçu email Paddle ou en contactant le support.</li>
+      </ul>
+
+      <h2>3. Avertissement Médical et Finalité de l'Application</h2>
+      <p>
+        WhichFood est un outil exclusivement informatif et éducatif basé sur des estimations générées par intelligence artificielle. Les calculs caloriques, macronutriments et conseils fournis ne constituent ni un avis médical, ni un diagnostic, ni un traitement, et ne remplacent pas la consultation d'un médecin ou d'un nutritionniste qualifié.
+      </p>
+
+      <h2>4. Allergies, Intolérances et Limitation de Responsabilité</h2>
+      <p>
+        L'intelligence artificielle analyse les images par estimation visuelle et <strong>ne peut pas détecter avec certitude</strong> les ingrédients cachés, les contaminations croisées ou les allergènes. L'utilisateur est seul responsable de la vérification des ingrédients consommés et dégage le développeur de toute responsabilité découlant de l'utilisation des informations fournies.
+      </p>
+
+      <h2>5. Prestataires Tiers (Sous-traitants)</h2>
+      <p>
+        Pour plus de détails sur les politiques de confidentialité des prestataires techniques et de paiement utilisés par l'application :
+      </p>
+      <ul>
+        <li><strong>Paddle.com (Merchant of Record – Paiements et Abonnements) :</strong> <a href="https://www.paddle.com/legal/privacy" target="_blank" rel="noopener noreferrer">https://www.paddle.com/legal/privacy</a></li>
+        <li><strong>Google AI (Gemini API – Conditions d'utilisation) :</strong> <a href="https://ai.google.dev/gemini-api/terms" target="_blank" rel="noopener noreferrer">https://ai.google.dev/gemini-api/terms</a></li>
+        <li><strong>Google (Politique de confidentialité générale) :</strong> <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">https://policies.google.com/privacy</a></li>
+        <li><strong>Cloudflare (Politique de confidentialité) :</strong> <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer">https://www.cloudflare.com/privacypolicy/</a></li>
+        <li><strong>Render (Politique de confidentialité) :</strong> <a href="https://render.com/privacy" target="_blank" rel="noopener noreferrer">https://render.com/privacy</a></li>
+        <li><strong>Vercel (Politique de confidentialité) :</strong> <a href="https://vercel.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer">https://vercel.com/legal/privacy-policy</a></li>
+      </ul>
+
+      <h2>6. Droits de l'Utilisateur (RGPD)</h2>
+      <p>
+        Toutes les données personnelles et de santé résidant exclusivement dans la mémoire locale de votre appareil, vous en gardez le contrôle total et pouvez les supprimer à tout moment en effaçant les données de l'application ou du navigateur. Pour toute demande, contactez le Responsable à l'adresse indiquée ci-dessus.
+      </p>
+    </div>
+
+    <!-- DEUTSCH -->
+    <div id="lang-de" class="section-lang">
+      <h1>Datenschutzerklärung und Nutzungsbedingungen – WhichFood</h1>
+      <p class="updated"><em>Zuletzt aktualisiert: Dezember 2026</em></p>
+      <div class="meta">
+        <strong>Verantwortlicher / Entwickler:</strong> Simona Massaroni<br />
+        <strong>Datenschutz-Kontakt:</strong> <a href="mailto:simcor.dev@gmail.com">simcor.dev@gmail.com</a>
+      </div>
+
+      <h2>1. Datenschutz, Lokale Speicherung &amp; KI-Infrastruktur</h2>
+      <p>
+        Alle in die Anwendung <strong>WhichFood</strong> eingegebenen Daten (Mahlzeitenfotos, Ernährungstagebücher, Körperprofil, verschlüsselte Backups und Laborbefunde) werden <strong>ausschließlich im lokalen Speicher Ihres Geräts</strong> (<code>LocalStorage</code> / <code>IndexedDB</code>) gespeichert. Tagebucheinträge werden nach <strong>24 Stunden (FREE-Tarif)</strong> bzw. <strong>7 Tagen (PREMIUM-Tarif)</strong> automatisch gelöscht oder können jederzeit manuell entfernt werden. Es werden keine personenbezogenen oder gesundheitsbezogenen Daten auf eigenen Servern gespeichert.
+      </p>
+      <ul>
+        <li>
+          <strong>KI-Verarbeitung &amp; Infrastruktur:</strong> Ausschließlich zur Erstellung von Nährwertanalysen und zur Extraktion von Laborwerten werden die erforderlichen Bilder und Textdaten verschlüsselt (HTTPS/TLS) über einen Proxy-Server (Cloudflare, Render oder Vercel) an die Google AI (Gemini) APIs übermittelt.
+        </li>
+        <li>
+          <strong>Keine Speicherung oder Modelltraining:</strong> Der Proxy-Server arbeitet rein als technische Echtzeit-Brücke und protokolliert weder Anfragen noch Bilder. Der KI-Dienst schließt die Nutzung übermittelter Daten zum Training von KI-Modellen aus.
+        </li>
+        <li>
+          <strong>Kamera- &amp; Galeriezugriff:</strong> Die App greift nur auf Kamera oder Galerie zu, um Mahlzeitenfotos oder medizinische Dokumente zu erfassen, die Sie freiwillig analysieren möchten.
+        </li>
+        <li>
+          <strong>Anonyme aggregierte Statistiken:</strong> Die App kann ausschließlich aggregierte, vollständig anonyme Nutzungszähler (ohne IP-Adressen oder persönliche Kennungen) zur Verbesserung des Dienstes erfassen.
+        </li>
+      </ul>
+
+      <h2>2. Zahlungsabwicklung &amp; Abonnements (Paddle.com)</h2>
+      <p>
+        Abonnements für den Tarif <strong>WhichFood PREMIUM</strong> (Vierteljährlich oder Jährlich) werden über <strong>Paddle.com Market Limited</strong> als <em>Merchant of Record</em> und autorisierten Wiederverkäufer abgewickelt. Paddle übernimmt sicher Zahlungsabwicklung, Rechnungsstellung, Steuerabwicklung (MwSt./Sales Tax), automatische Verlängerungen und Rückerstattungen.
+      </p>
+      <ul>
+        <li>WhichFood erhebt, sieht oder speichert keine Kreditkartennummern oder Bankdaten.</li>
+        <li>Sie können Ihr Abonnement jederzeit über den Link in Ihrer Paddle-E-Mail-Quittung oder per E-Mail an den Support verwalten oder kündigen.</li>
+      </ul>
+
+      <h2>3. Medizinischer Haftungsausschluss &amp; Zweck der App</h2>
+      <p>
+        WhichFood ist ein rein informatives und edukatives Werkzeug auf Basis KI-gestützter Schätzungen. Die bereitgestellten Kalorienberechnungen, Makronährstoffe und Hinweise stellen keine medizinische Beratung, Diagnose oder Behandlung dar und ersetzen nicht die Konsultation eines Arztes oder Ernährungsberaters.
+      </p>
+
+      <h2>4. Allergien, Unverträglichkeiten &amp; Haftungsausschluss</h2>
+      <p>
+        Die künstliche Intelligenz analysiert Bilder anhand visueller Schätzungen und <strong>kann versteckte Zutaten, Kreuzkontaminationen oder Allergene nicht zuverlässig erkennen</strong>. Der Nutzer ist allein verantwortlich für die Prüfung der verzehrten Zutaten und stellt den Entwickler von jeglicher Haftung frei.
+      </p>
+
+      <h2>5. Drittanbieter (Auftragsverarbeiter)</h2>
+      <p>
+        Weitere Informationen zu den Datenschutzrichtlinien der von der App genutzten technischen und Zahlungsdienstleister:
+      </p>
+      <ul>
+        <li><strong>Paddle.com (Merchant of Record – Zahlungen &amp; Abonnements):</strong> <a href="https://www.paddle.com/legal/privacy" target="_blank" rel="noopener noreferrer">https://www.paddle.com/legal/privacy</a></li>
+        <li><strong>Google AI (Gemini API – Nutzungsbedingungen):</strong> <a href="https://ai.google.dev/gemini-api/terms" target="_blank" rel="noopener noreferrer">https://ai.google.dev/gemini-api/terms</a></li>
+        <li><strong>Google (Allgemeine Datenschutzerklärung):</strong> <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">https://policies.google.com/privacy</a></li>
+        <li><strong>Cloudflare (Datenschutzerklärung):</strong> <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer">https://www.cloudflare.com/privacypolicy/</a></li>
+        <li><strong>Render (Datenschutzerklärung):</strong> <a href="https://render.com/privacy" target="_blank" rel="noopener noreferrer">https://render.com/privacy</a></li>
+        <li><strong>Vercel (Datenschutzerklärung):</strong> <a href="https://vercel.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer">https://vercel.com/legal/privacy-policy</a></li>
+      </ul>
+
+      <h2>6. Nutzerrechte (DSGVO)</h2>
+      <p>
+        Da alle personenbezogenen und gesundheitsbezogenen Daten ausschließlich im lokalen Speicher Ihres Geräts verbleiben, behalten Sie die volle Kontrolle und können diese jederzeit durch Löschen der App- oder Browserdaten entfernen. Bei Fragen wenden Sie sich bitte an die oben genannte E-Mail-Adresse.
+      </p>
+    </div>
+
+    <footer>
+      &copy; 2026 WhichFood &ndash; Simona Massaroni &middot; <a href="./index.html">Home &amp; Terms of Service</a> &middot; <a href="mailto:simcor.dev@gmail.com">simcor.dev@gmail.com</a>
+    </footer>
   </div>
+
+  <script>
+    function setLang(lang, btn) {
+      document.querySelectorAll('.section-lang').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('.lang-btn').forEach(el => el.classList.remove('active'));
+      document.getElementById('lang-' + lang).classList.add('active');
+      if (btn) btn.classList.add('active');
+    }
+  </script>
 </body>
 </html>
