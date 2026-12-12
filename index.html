@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WhichFood – AI Nutritional Analysis &amp; Smart Food Diary</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.65;
+      color: #1f2937;
+      background-color: #f9fafb;
+    }
+    header {
+      background-color: #ffffff;
+      border-bottom: 1px solid #e5e7eb;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .nav-container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #065f46;
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+    .brand span { color: #10b981; }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: #374151;
+      font-size: 0.92rem;
+      font-weight: 500;
+    }
+    .nav-links a:hover { color: #059669; }
+    .lang-bar {
+      display: flex;
+      gap: 6px;
+    }
+    .lang-btn {
+      padding: 5px 10px;
+      border-radius: 16px;
+      border: 1px solid #d1d5db;
+      background: #f3f4f6;
+      color: #374151;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .lang-btn.active {
+      background: #10b981;
+      border-color: #10b981;
+      color: #ffffff;
+    }
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+    .hero {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 36px 28px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+      margin-bottom: 28px;
+      border-top: 4px solid #10b981;
+    }
+    .badge {
+      display: inline-block;
+      background: #ecfdf5;
+      color: #065f46;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 20px;
+      margin-bottom: 12px;
+    }
+    h1 {
+      font-size: 1.95rem;
+      color: #111827;
+      margin-bottom: 12px;
+      line-height: 1.25;
+    }
+    .hero p {
+      font-size: 1.05rem;
+      color: #4b5563;
+      max-width: 720px;
+    }
+    .card {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 28px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+      margin-bottom: 24px;
+    }
+    h2 {
+      font-size: 1.35rem;
+      color: #065f46;
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid #ecfdf5;
+    }
+    h3 {
+      font-size: 1.08rem;
+      color: #111827;
+      margin-top: 18px;
+      margin-bottom: 8px;
+    }
+    p { margin-bottom: 12px; font-size: 0.96rem; }
+    ul { padding-left: 20px; margin-bottom: 14px; }
+    li { margin-bottom: 8px; font-size: 0.96rem; }
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px;
+    }
+    .feature-item {
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      padding: 16px;
+    }
+    .feature-item strong {
+      display: block;
+      color: #065f46;
+      margin-bottom: 6px;
+      font-size: 1rem;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0;
+      font-size: 0.95rem;
+    }
+    th, td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid #e5e7eb;
+    }
+    th {
+      background-color: #ecfdf5;
+      color: #065f46;
+      font-weight: 700;
+    }
+    .price-tag {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: #111827;
+    }
+    .price-sub {
+      font-size: 0.85rem;
+      color: #6b7280;
+      font-weight: 500;
+    }
+    .check { color: #10b981; font-weight: 800; }
+    .cross { color: #9ca3af; font-weight: 700; }
+    .meta-box {
+      background: #f9fafb;
+      border-left: 4px solid #10b981;
+      padding: 14px 16px;
+      border-radius: 6px;
+      margin-bottom: 16px;
+      font-size: 0.94rem;
+    }
+    .lang-section { display: none; }
+    .lang-section.active { display: block; }
+    footer {
+      background: #ffffff;
+      border-top: 1px solid #e5e7eb;
+      padding: 24px 20px;
+      text-align: center;
+      font-size: 0.9rem;
+      color: #6b7280;
+    }
+    footer a {
+      color: #059669;
+      text-decoration: none;
+      margin: 0 8px;
+      font-weight: 500;
+    }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav-container">
+    <a href="#" class="brand">Which<span>Food</span></a>
+    <nav class="nav-links">
+      <a href="#pricing">Pricing</a>
+      <a href="#terms">Terms of Service</a>
+      <a href="#refund">Refund Policy</a>
+      <a href="privacy.html">Privacy Policy</a>
+    </nav>
+    <div class="lang-bar">
+      <button class="lang-btn active" onclick="setLang('en', this)">EN</button>
+      <button class="lang-btn" onclick="setLang('it', this)">IT</button>
+      <button class="lang-btn" onclick="setLang('es', this)">ES</button>
+      <button class="lang-btn" onclick="setLang('fr', this)">FR</button>
+      <button class="lang-btn" onclick="setLang('de', this)">DE</button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- ==================== ENGLISH ==================== -->
+  <div id="lang-en" class="lang-section active">
+    <section class="hero">
+      <span class="badge">Privacy-First &bull; Local Device Storage Only</span>
+      <h1>AI Nutritional Analysis &amp; Smart Food Diary</h1>
+      <p>Snap a photo of your meal to estimate calories and macronutrients in seconds and organize your lab reports locally on your device, with zero personal data stored on external servers.</p>
+    </section>
+
+    <section class="card">
+      <h2>How WhichFood Works</h2>
+      <div class="features-grid">
+        <div class="feature-item">
+          <strong>1. Snap &amp; Portion</strong>
+          Take a photo of your dish: AI identifies ingredients and estimates calories and macros based on portion size.
+        </div>
+        <div class="feature-item">
+          <strong>2. Food Diary</strong>
+          Log your meals with one tap to track daily targets and export clean PDF summaries.
+        </div>
+        <div class="feature-item">
+          <strong>3. Local Health Folder</strong>
+          Extract and organize values from your lab reports (blood/urine) directly inside your phone's local storage.
+        </div>
+        <div class="feature-item">
+          <strong>4. Zero Proprietary Cloud</strong>
+          Your data stays locally on your device. Export encrypted <code>.whichfood</code> backup files anytime.
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="pricing">
+      <h2>Plans &amp; Pricing</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Feature</th>
+            <th>FREE <span class="price-sub">(&euro;0.00)</span></th>
+            <th>PREMIUM <br/><span class="price-tag">&euro;2.49 / quarter</span> <span class="price-sub">or &euro;6.99 / year</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Daily AI Meal Scans</td>
+            <td>10 scans / day</td>
+            <td><strong>Unlimited</strong></td>
+          </tr>
+          <tr>
+            <td>Food Diary &amp; Calorie Tracking</td>
+            <td>24-hour local retention</td>
+            <td><strong>7 days</strong> (+ PDF Export)</td>
+          </tr>
+          <tr>
+            <td>Body Profile &amp; Daily Needs</td>
+            <td><span class="check">&#10003;</span></td>
+            <td><span class="check">&#10003;</span></td>
+          </tr>
+          <tr>
+            <td>Clinical Lab Reports Upload</td>
+            <td><span class="cross">&#10005;</span></td>
+            <td><span class="check">&#10003;</span> <strong>(Unlimited reports)</strong></td>
+          </tr>
+          <tr>
+            <td>Clinical Reports Export (PDF / Excel)</td>
+            <td><span class="cross">&#10005;</span></td>
+            <td><span class="check">&#10003;</span></td>
+          </tr>
+          <tr>
+            <td>Portable Backup (<code>.whichfood</code>)</td>
+            <td><span class="cross">&#10005;</span></td>
+            <td><span class="check">&#10003;</span></td>
+          </tr>
+          <tr>
+            <td>Ad-Free Experience</td>
+            <td><span class="check">&#10003;</span></td>
+            <td><span class="check">&#10003;</span></td>
+          </tr>
+        </tbody>
+      </table>
+      <p style="font-size:0.9rem; color:#4b5563;">
+        <strong>Billing &amp; Subscription Info:</strong> The PREMIUM plan is available as a recurring subscription at <strong>&euro;2.49 every 3 months (quarterly)</strong> or <strong>&euro;6.99 per year (annual)</strong> (applicable VAT/sales tax calculated at checkout). Our order process is conducted by our online reseller <strong>Paddle.com</strong> (Merchant of Record). Subscriptions automatically renew unless canceled prior to the renewal date via the link in your Paddle email receipt or by contacting <strong>simcor.dev@gmail.com</strong>.
+      </p>
+    </section>
+
+    <section class="card" id="terms">
+      <h2>Terms of Service</h2>
+      <div class="meta-box">
+        <strong>Last Updated:</strong> December 2026<br/>
+        <strong>Service Provider:</strong> Simona Massaroni<br/>
+        <strong>Address:</strong> [INSERT YOUR FULL STREET ADDRESS, ITALY]<br/>
+        <strong>VAT Number:</strong> [INSERT YOUR VAT NUMBER]<br/>
+        <strong>Support Email:</strong> <a href="mailto:simcor.dev@gmail.com">simcor.dev@gmail.com</a>
+      </div>
+      <h3>1. Service Overview</h3>
+      <p>WhichFood is an informational and educational software application that uses artificial intelligence to estimate nutritional values from meal images and locally organize data extracted from user-uploaded lab reports.</p>
+      <h3>2. Payment Processing &amp; Merchant of Record</h3>
+      <p>Our order process is conducted by our online reseller <strong>Paddle.com</strong>. Paddle.com is the Merchant of Record for all our orders. Paddle provides all customer service inquiries and handles returns and refunds.</p>
+      <h3>3. Automatic Renewal &amp; Cancellation</h3>
+      <ul>
+        <li>Both the <strong>Quarterly (&euro;2.49)</strong> and <strong>Annual (&euro;6.99)</strong> subscriptions automatically renew at the end of each billing cycle unless canceled before the renewal date.</li>
+        <li>You may cancel or manage your subscription at any time using the subscription management link in your Paddle email receipt, or by emailing <a href="mailto:simcor.dev@gmail.com">simcor.dev@gmail.com</a>.</li>
+        <li>Upon cancellation, PREMIUM features remain active until the end of the current paid period, after which your account reverts to the FREE plan without deleting locally stored data.</li>
+      </ul>
+      <h3>4. Medical Disclaimer &amp; Acceptable Use</h3>
+      <p>AI-generated nutritional calculations and report extractions are estimates for informational purposes only and <strong>do not constitute medical advice, diagnosis, or treatment</strong>. AI cannot reliably detect hidden allergens or cross-contamination. Always consult a qualified healthcare professional before making dietary or medical decisions. Unlawful use of the Service is strictly prohibited.</p>
+    </section>
+
+    <section class="card" id="refund">
+      <h2>Refund Policy</h2>
+      <ul>
+        <li><strong>14-Day Money-Back Guarantee:</strong> Customers are eligible for a <strong>full refund within 14 days</strong> of the initial subscription purchase, no questions asked.</li>
+        <li><strong>Subsequent Billing Cycles:</strong> After the initial 14-day period, or for subsequent renewal charges, partial refunds for unused subscription time are not issued unless a verified technical malfunction prevents normal use of the Service.</li>
+        <li><strong>How to Request a Refund:</strong> You can request a refund directly through the link included in your <strong>Paddle.com</strong> email receipt or by contacting <strong>simcor.dev@gmail.com</strong> with your purchase email.</li>
+      </ul>
+    </section>
+  </div>
+
+  <!-- ==================== ITALIANO ==================== -->
+  <div id="lang-it" class="lang-section">
+    <section class="hero">
+      <span class="badge">Privacy-First &bull; Dati solo sul tuo dispositivo</span>
+      <h1>Analisi nutrizionale AI e diario alimentare intelligente</h1>
+      <p>Scatta una foto al tuo piatto per stimare calorie e macronutrienti in pochi secondi e organizza localmente i tuoi referti clinici, senza salvare i tuoi dati personali su server esterni.</p>
+    </section>
+
+    <section class="card">
+      <h2>Come funziona WhichFood</h2>
+      <div class="features-grid">
+        <div class="feature-item">
+          <strong>1. Scatto &amp; Porzione</strong>
+          Fotografa il piatto: l'AI rileva gli ingredienti e stima calorie e macro in base alla porzione.
+        </div>
+        <div class="feature-item">
+          <strong>2. Diario Alimentare</strong>
+          Registra i pasti con un tocco per monitorare il fabbisogno giornaliero ed esportare report in PDF.
+        </div>
+        <div class="feature-item">
+          <strong>3. Cartella Clinica Locale</strong>
+          Estrai e organizza i valori dai tuoi referti (sangue/urine) direttamente nella memoria del tuo telefono.
+        </div>
+        <div class="feature-item">
+          <strong>4. Zero Cloud Proprietario</strong>
+          I tuoi dati restano nella memoria locale del dispositivo. Puoi esportare backup cifrati <code>.whichfood</code>.
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Confronto Piani e Prezzi</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Funzionalità</th>
+            <th>FREE <span class="price-sub">(0,00 &euro;)</span></th>
+            <th>PREMIUM <br/><span class="price-tag">2,49 &euro;/trimestre</span> <span class="price-sub">o 6,99 &euro;/anno</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Scansioni Giornaliere AI</td>
+            <td>10 scansioni / giorno</td>
+            <td><strong>Illimitate</strong></td>
+          </tr>
+          <tr>
+            <td>Diario Alimentare &amp; Calorie</td>
+            <td>Locale 24 ore</td>
+            <td><strong>7 giorni</strong> (+ Export PDF)</td>
+          </tr>
+          <tr>
+            <td>Profilo Corporeo &amp; Fabbisogno</td>
+            <td><span class="check">&#10003;</span></td>
+            <td><span class="check">&#10003;</span></td>
+          </tr>
+          <tr>
+            <td>Caricamento Referti Analisi Cliniche</td>
+            <td><span class="cross">&#10005;</span></td>
+            <td><span class="check">&#10003;</span> <strong>(Referti illimitati)</strong></td>
+          </tr>
+          <tr>
+            <td>Report Esami Clinici (PDF / Excel)</td>
+            <td><span class="cross">&#10005;</span></td>
+            <td><span class="check">&#10003;</span></td>
+          </tr>
+          <tr>
+            <td>Portabilità Backup (<code>.whichfood</code>)</td>
+            <td><span class="cross">&#10005;</span></td>
+            <td><span class="check">&#10003;</span></td>
+          </tr>
+          <tr>
+            <td>Esperienza senza pubblicità</td>
+            <td><span class="check">&#10003;</span></td>
+            <td><span class="check">&#10003;</span></td>
+          </tr>
+        </tbody>
+      </table>
+      <p style="font-size:0.9rem; color:#4b5563;">
+        <strong>Informazioni sull'abbonamento:</strong> Il piano PREMIUM è disponibile come abbonamento ricorrente a <strong>2,49 &euro; ogni 3 mesi (trimestrale)</strong> oppure <strong>6,99 &euro; all'anno (annuale)</strong> (IVA applicabile calcolata al checkout). I pagamenti sono gestiti dal nostro rivenditore autorizzato <strong>Paddle.com</strong> (Merchant of Record). L'abbonamento si rinnova automaticamente e può essere gestito o annullato in qualsiasi momento dal link presente nella ricevuta email di Paddle o scrivendo a <strong>simcor.dev@gmail.com</strong>.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>Termini e Condizioni d'Uso</h2>
+      <div class="meta-box">
+        <strong>Ultimo aggiornamento:</strong> Dicembre 2026<br/>
+        <strong>Titolare del Servizio:</strong> Simona Massaroni<br/>
+        <strong>Indirizzo / Domicilio Fiscale:</strong> [INSERISCI QUI IL TUO INDIRIZZO COMPLETO, ITALIA]<br/>
+        <strong>Partita IVA:</strong> [INSERISCI QUI LA PARTITA IVA]<br/>
+        <strong>Email di contatto e supporto:</strong> <a href="mailto:simcor.dev@gmail.com">simcor.dev@gmail.com</a>
+      </div>
+      <h3>1. Oggetto e Finalità del Servizio</h3>
+      <p>WhichFood è un software informativo ed educativo che utilizza modelli di intelligenza artificiale per stimare i valori nutrizionali dei pasti da immagini e per organizzare localmente i parametri estratti da referti clinici caricati dall'utente.</p>
+      <h3>2. Pagamenti e Merchant of Record (Paddle)</h3>
+      <p>Il processo d'ordine, l'incasso e la fatturazione per il piano WhichFood PREMIUM sono condotti dal nostro rivenditore online autorizzato <strong>Paddle.com</strong>. Paddle.com agisce in qualità di <em>Merchant of Record</em> per tutti gli ordini e gestisce l'assistenza clienti relativa ai pagamenti e ai rimborsi.</p>
+      <h3>3. Rinnovo Automatico e Disdetta</h3>
+      <ul>
+        <li>Gli abbonamenti <strong>Trimestrale (2,49 &euro;)</strong> e <strong>Annuale (6,99 &euro;)</strong> si rinnovano automaticamente alla scadenza del periodo fatturato, salvo disdetta prima della data di rinnovo.</li>
+        <li>L'utente può disdire in qualsiasi momento tramite il portale clienti linkato nella ricevuta email di Paddle oppure contattando <a href="mailto:simcor.dev@gmail.com">simcor.dev@gmail.com</a>.</li>
+        <li>Dopo la disdetta, le funzionalità PREMIUM restano attive fino alla fine del periodo già pagato; successivamente l'account torna al piano FREE senza cancellare i dati salvati localmente sul dispositivo.</li>
+      </ul>
+      <h3>4. Liberatoria Medica ed Esonero di Responsabilità</h3>
+      <p>I calcoli calorici, i macronutrienti e le estrazioni dati generati dall'AI sono stime indicative e <strong>non costituiscono parere medico, diagnosi o prescrizione sanitaria</strong>. L'AI non può rilevare con certezza allergeni nascosti o contaminazioni crociate. Prima di modificare la propria dieta o assumere decisioni sanitarie, consultare sempre un medico o un nutrizionista qualificato. È vietato utilizzare il servizio per scopi illeciti.</p>
+    </section>
+
+    <section class="card">
+      <h2>Politica di Rimborso (Refund Policy)</h2>
+      <ul>
+        <li><strong>Diritto di rimborso entro 14 giorni:</strong> Puoi richiedere il <strong>rimborso completo entro 14 giorni</strong> dalla data del primo acquisto dell'abbonamento, senza dover fornire alcuna motivazione.</li>
+        <li><strong>Periodi successivi:</strong> Trascorsi 14 giorni dall'acquisto iniziale (o per i rinnovi successivi già addebitati), non sono previsti rimborsi parziali per frazioni di periodo non utilizzate, salvo comprovati malfunzionamenti tecnici gravi dell'app non risolti dal nostro supporto.</li>
+        <li><strong>Come richiedere il rimborso:</strong> Puoi avviare la richiesta direttamente tramite il link presente nella ricevuta email inviata da <strong>Paddle.com</strong> oppure scrivendo a <strong>simcor.dev@gmail.com</strong> indicando l'email utilizzata per l'acquisto.</li>
+      </ul>
+    </section>
+  </div>
+
+  <!-- ==================== ESPAÑOL ==================== -->
+  <div id="lang-es" class="lang-section">
+    <section class="hero">
+      <span class="badge">Privacidad Primero &bull; Datos solo en tu dispositivo</span>
+      <h1>Análisis nutricional con IA y diario de comidas inteligente</h1>
+      <p>Toma una foto de tu plato para estimar calorías y macronutrientes en segundos y organiza tus informes clínicos localmente en tu dispositivo, sin almacenar tus datos personales en servidores externos.</p>
+    </section>
+
+    <section class="card">
+      <h2>Cómo funciona WhichFood</h2>
+      <div class="features-grid">
+        <div class="feature-item">
+          <strong>1. Foto y Porción</strong>
+          Fotografía tu plato: la IA identifica los ingredientes y estima calorías y macros según la porción.
+        </div>
+        <div class="feature-item">
+          <strong>2. Diario Alimentario</strong>
+          Registra tus comidas con un toque para controlar tus objetivos diarios y exportar resúmenes en PDF.
+        </div>
+        <div class="feature-item">
+          <strong>3. Carpeta Clínica Local</strong>
+          Extrae y organiza los valores de tus análisis (sangre/orina) directamente en la memoria local de tu teléfono.
+        </div>
+        <div class="feature-item">
+          <strong>4. Sin Nube Propietaria</strong>
+          Tus datos permanecen localmente en tu dispositivo. Exporta copias de seguridad cifradas <code>.whichfood</code> en cualquier momento.
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Planes y Precios</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Funcionalidad</th>
+            <th>FREE <span class="price-sub">(0,00 &euro;)</span></th>
+            <th>PREMIUM <br/><span class="price-tag">2,49 &euro; / trimestre</span> <span class="price-sub">o 6,99 &euro; / año</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Escaneos Diarios con IA</td>
+            <td>10 escaneos / día</td>
+            <td><strong>Ilimitados</strong></td>
+          </tr>
+          <tr>
+            <td>Diario Alimentario y Calorías</td>
+            <td>Retención local 24h</td>
+            <td><strong>7 días</strong> (+ Exportación PDF)</td>
+          </tr>
+          <tr>
+            <td>Perfil Corporal y Necesidades Diarias</td>
+            <td><span class="check">&#10003;</span></td>
+            <td><span class="check">&#10003;</span></td>
+          </tr>
+          <tr>
+            <td>Carga de Análisis Clínicos</td>
+            <td><span class="cross">&#10005;</span></td>
+            <td><span class="check">&#10003;</span> <strong>(Informes ilimitados)</strong></td>
+          </tr>
+          <tr>
+            <td>Exportación de Informes (PDF / Excel)</td>
+            <td><span class="cross">&#10005;</span></td>
+            <td><span class="check">&#10003;</span></td>
+          </tr>
+          <tr>
+            <td>Copia de Seguridad Portátil (<code>.whichfood</code>)</td>
+            <td><span class="cross">&#10005;</span></td>
+            <td><span class="check">&#10003;</span></td>
+          </tr>
+          <tr>
+            <td>Experiencia sin publicidad</td>
+            <td><span class="check">&#10003;</span></td>
+            <td><span class="check">&#10003;</span></td>
+          </tr>
+        </tbody>
+      </table>
+      <p style="font-size:0.9rem; color:#4b5563;">
+        <strong>Información de facturación y suscripción:</strong> El plan PREMIUM está disponible como suscripción recurrente a <strong>2,49 &euro; cada 3 meses (trimestral)</strong> o <strong>6,99 &euro; al año (anual)</strong> (IVA aplicable calculado al finalizar la compra). Nuestro proceso de pedidos es gestionado por nuestro revendedor autorizado <strong>Paddle.com</strong> (Merchant of Record). Las suscripciones se renuevan automáticamente a menos que se cancelen antes de la fecha de renovación mediante el enlace en su recibo de Paddle o escribiendo a <strong>simcor.dev@gmail.com</strong>.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>Términos y Condiciones de Uso</h2>
+      <div class="meta-box">
+        <strong>Última actualización:</strong> Diciembre 2026<br/>
+        <strong>Titular del Servicio:</strong> Simona Massaroni<br/>
+        <strong>Dirección:</strong> [INSERTE SU DIRECCIÓN COMPLETA, ITALIA]<br/>
+        <strong>NIF / IVA (Partita IVA):</strong> [INSERTE SU NÚMERO DE IVA]<br/>
+        <strong>Correo de soporte:</strong> <a href="mailto:simcor.dev@gmail.com">simcor.dev@gmail.com</a>
+      </div>
+      <h3>1. Descripción del Servicio</h3>
+      <p>WhichFood es una aplicación de software informativa y educativa que utiliza inteligencia artificial para estimar valores nutricionales a partir de imágenes de comidas y organizar localmente los datos extraídos de informes clínicos cargados por el usuario.</p>
+      <h3>2. Procesamiento de Pagos y Merchant of Record</h3>
+      <p>Nuestro proceso de pedidos es realizado por nuestro revendedor en línea <strong>Paddle.com</strong>. Paddle.com es el Merchant of Record para todos nuestros pedidos, proporciona atención al cliente y gestiona devoluciones y reembolsos.</p>
+      <h3>3. Renovación Automática y Cancelación</h3>
+      <ul>
+        <li>Las suscripciones <strong>Trimestral (2,49 &euro;)</strong> y <strong>Anual (6,99 &euro;)</strong> se renuevan automáticamente al final de cada ciclo de facturación, salvo cancelación previa a la fecha de renovación.</li>
+        <li>Puede cancelar o gestionar su suscripción en cualquier momento a través del enlace incluido en su recibo por correo electrónico de Paddle o escribiendo a <a href="mailto:simcor.dev@gmail.com">simcor.dev@gmail.com</a>.</li>
+        <li>Tras la cancelación, las funciones PREMIUM permanecen activas hasta el final del período ya pagado; después, la cuenta vuelve al plan FREE sin eliminar los datos almacenados localmente.</li>
+      </ul>
+      <h3>4. Exención de Responsabilidad Médica y Uso Aceptable</h3>
+      <p>Los cálculos nutricionales y las extracciones de informes generados por IA son estimaciones con fines exclusivamente informativos y <strong>no constituyen consejo médico, diagnóstico ni tratamiento</strong>. La IA no puede detectar con certeza alérgenos ocultos ni contaminación cruzada. Consulte siempre a un profesional sanitario cualificado antes de tomar decisiones médicas o dietéticas. Queda prohibido el uso ilícito del Servicio.</p>
+    </section>
+
+    <section class="card">
+      <h2>Política de Reembolso (Refund Policy)</h2>
+      <ul>
+        <li><strong>Garantía de reembolso de 14 días:</strong> Los usuarios tienen derecho a un <strong>reembolso completo dentro de los 14 días</strong> posteriores a la compra inicial de la suscripción, sin necesidad de justificación.</li>
+        <li><strong>Ciclos de facturación posteriores:</strong> Transcurridos los 14 días iniciales, o en renovaciones posteriores, no se realizan reembolsos parciales por tiempo no utilizado, salvo fallo técnico grave verificado que impida el uso normal del Servicio.</li>
+        <li><strong>Cómo solicitar un reembolso:</strong> Puede solicitar el reembolso directamente mediante el enlace incluido en su recibo de <strong>Paddle.com</strong> o escribiendo a <strong>simcor.dev@gmail.com</strong> indicando el correo electrónico de compra.</li>
+      </ul>
+    </section>
+  </div>
+
+  <!-- ==================== FRANÇAIS ==================== -->
+  <div id="lang-fr" class="lang-section">
+    <section class="hero">
+      <span class="badge">Confidentialité d'abord &bull; Stockage local uniquement</span>
+      <h1>Analyse nutritionnelle par IA et journal alimentaire intelligent</h1>
+      <p>Prenez votre plat en photo pour estimer les calories et macronutriments en quelques secondes et organisez vos bilans médicaux localement sur votre appareil, sans stockage sur des serveurs externes.</p>
+    </section>
+
+    <section class="card">
+      <h2>Comment fonctionne WhichFood</h2>
+      <div class="features-grid">
+        <div class="feature-item">
+          <strong>1. Photo &amp; Portion</strong>
+          Photographiez votre plat : l'IA identifie les ingrédients et estime les calories et macros selon la portion.
+        </div>
+        <div class="feature-item">
+          <strong>2. Journal Alimentaire</strong>
+          Enregistrez vos repas en un geste pour suivre vos objectifs quotidiens et exporter des bilans PDF.
+        </div>
+        <div class="feature-item">
+          <strong>3. Dossier Santé Local</strong>
+          Extrayez et organisez les valeurs de vos analyses (sang/urine) directement dans la mémoire locale de votre téléphone.
+        </div>
+        <div class="feature-item">
+          <strong>4. Zéro Cloud Propriétaire</strong>
+          Vos données restent sur votre appareil. Exportez des sauvegardes chiffrées <code>.whichfood</code> à tout moment.
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Forfaits et Tarifs</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Fonctionnalité</th>
+            <th>FREE <span class="price-sub">(0,00 &euro;)</span></th>
+            <th>PREMIUM <br/><span class="price-tag">2,49 &euro; / trimestre</span> <span class="price-sub">ou 6,99 &euro; / an</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Analyses IA Quotidiennes</td>
+            <td>10 analyses / jour</td>
+            <td><strong>Illimitées</strong></td>
+          </tr>
+          <tr>
+            <td>Journal Alimentaire &amp; Calories</td>
+            <td>Conservation locale 24h</td>
+            <td><strong>7 jours</strong> (+ Export PDF)</td>
+          </tr>
+          <tr>
+            <td>Profil Corporel &amp; Besoins Quotidiens</td>
+            <td><span class="check">&#10003;</span></td>
+            <td><span class="check">&#10003;</span></td>
+          </tr>
+          <tr>
+            <td>Importation des Bilans Cliniques</td>
+            <td><span class="cross">&#10005;</span></td>
+            <td><span class="check">&#10003;</span> <strong>(Bilans illimités)</strong></td>
+          </tr>
+          <tr>
+            <td>Export des Rapports (PDF / Excel)</td>
+            <td><span class="cross">&#10005;</span></td>
+            <td><span class="check">&#10003;</span></td>
+          </tr>
+          <tr>
+            <td>Sauvegarde Portable (<code>.whichfood</code>)</td>
+            <td><span class="cross">&#10005;</span></td>
+            <td><span class="check">&#10003;</span></td>
+          </tr>
+          <tr>
+            <td>Expérience sans publicité</td>
+            <td><span class="check">&#10003;</span></td>
+            <td><span class="check">&#10003;</span></td>
+          </tr>
+        </tbody>
+      </table>
+      <p style="font-size:0.9rem; color:#4b5563;">
+        <strong>Informations de facturation et d'abonnement :</strong> Le forfait PREMIUM est disponible sous forme d'abonnement récurrent à <strong>2,49 &euro; tous les 3 mois (trimestriel)</strong> ou <strong>6,99 &euro; par an (annuel)</strong> (TVA applicable calculée lors du paiement). Notre processus de commande est géré par notre revendeur agréé <strong>Paddle.com</strong> (Merchant of Record). Les abonnements sont renouvelés automatiquement sauf résiliation avant la date de renouvellement via le lien figurant dans votre reçu Paddle ou en écrivant à <strong>simcor.dev@gmail.com</strong>.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>Conditions Générales d'Utilisation</h2>
+      <div class="meta-box">
+        <strong>Dernière mise à jour :</strong> Décembre 2026<br/>
+        <strong>Éditeur du Service :</strong> Simona Massaroni<br/>
+        <strong>Adresse :</strong> [INSÉREZ VOTRE ADRESSE COMPLÈTE, ITALIE]<br/>
+        <strong>Numéro de TVA :</strong> [INSÉREZ VOTRE NUMÉRO DE TVA]<br/>
+        <strong>Email d'assistance :</strong> <a href="mailto:simcor.dev@gmail.com">simcor.dev@gmail.com</a>
+      </div>
+      <h3>1. Présentation du Service</h3>
+      <p>WhichFood est une application logicielle à but informatif et éducatif qui utilise l'intelligence artificielle pour estimer les valeurs nutritionnelles à partir de photos de repas et organiser localement les données extraites des bilans cliniques importés par l'utilisateur.</p>
+      <h3>2. Paiements et Merchant of Record</h3>
+      <p>Notre processus de commande est assuré par notre revendeur en ligne <strong>Paddle.com</strong>. Paddle.com agit en qualité de Merchant of Record pour toutes nos commandes, assure le service client lié aux paiements et gère les retours et remboursements.</p>
+      <h3>3. Renouvellement Automatique et Résiliation</h3>
+      <ul>
+        <li>Les abonnements <strong>Trimestriel (2,49 &euro;)</strong> et <strong>Annuel (6,99 &euro;)</strong> se renouvellent automatiquement à la fin de chaque période de facturation, sauf résiliation avant la date de renouvellement.</li>
+        <li>Vous pouvez résilier ou gérer votre abonnement à tout moment via le lien de gestion présent dans votre reçu email Paddle ou en contactant <a href="mailto:simcor.dev@gmail.com">simcor.dev@gmail.com</a>.</li>
+        <li>En cas de résiliation, les fonctionnalités PREMIUM restent actives jusqu'à la fin de la période déjà payée, après quoi votre compte repasse automatiquement au forfait FREE sans supprimer vos données locales.</li>
+      </ul>
+      <h3>4. Avertissement Médical et Utilisation Acceptable</h3>
+      <p>Les calculs nutritionnels et extractions de données générés par l'IA sont des estimations fournies à titre purement informatif et <strong>ne constituent ni un avis médical, ni un diagnostic, ni un traitement</strong>. L'IA ne peut pas détecter de manière fiable les allergènes cachés ou les contaminations croisées. Consultez toujours un professionnel de santé qualifié avant toute décision médicale ou alimentaire. Toute utilisation illicite du Service est strictement interdite.</p>
+    </section>
+
+    <section class="card">
+      <h2>Politique de Remboursement (Refund Policy)</h2>
+      <ul>
+        <li><strong>Garantie satisfait ou remboursé de 14 jours :</strong> Vous pouvez demander un <strong>remboursement intégral dans les 14 jours</strong> suivant l'achat initial de l'abonnement, sans justification.</li>
+        <li><strong>Périodes ultérieures :</strong> Passé le délai initial de 14 jours, ou pour les renouvellements ultérieurs, aucun remboursement partiel n'est accordé pour la période non utilisée, sauf dysfonctionnement technique majeur avéré empêchant l'utilisation normale du Service.</li>
+        <li><strong>Comment demander un remboursement :</strong> Utilisez directement le lien inclus dans votre reçu email <strong>Paddle.com</strong> ou contactez <strong>simcor.dev@gmail.com</strong> en indiquant l'adresse email utilisée lors de l'achat.</li>
+      </ul>
+    </section>
+  </div>
+
+  <!-- ==================== DEUTSCH ==================== -->
+  <div id="lang-de" class="lang-section">
+    <section class="hero">
+      <span class="badge">Datenschutz zuerst &bull; Lokale Speicherung auf dem Gerät</span>
+      <h1>KI-Nährwertanalyse &amp; intelligentes Ernährungstagebuch</h1>
+      <p>Fotografieren Sie Ihre Mahlzeit, um Kalorien und Makronährstoffe in Sekunden zu schätzen, und verwalten Sie Ihre Laborbefunde lokal auf Ihrem Gerät – ohne Speicherung persönlicher Daten auf externen Servern.</p>
+    </section>
+
+    <section class="card">
+      <h2>So funktioniert WhichFood</h2>
+      <div class="features-grid">
+        <div class="feature-item">
+          <strong>1. Foto &amp; Portion</strong>
+          Fotografieren Sie Ihr Gericht: Die KI erkennt Zutaten und schätzt Kalorien sowie Makros anhand der Portionsgröße.
+        </div>
+        <div class="feature-item">
+          <strong>2. Ernährungstagebuch</strong>
+          Erfassen Sie Mahlzeiten mit einem Tipp, verfolgen Sie Tagesziele und exportieren Sie übersichtliche PDF-Berichte.
+        </div>
+        <div class="feature-item">
+          <strong>3. Lokaler Gesundheitsordner</strong>
+          Extrahieren und ordnen Sie Werte aus Laborbefunden (Blut/Urin) direkt im lokalen Speicher Ihres Smartphones.
+        </div>
+        <div class="feature-item">
+          <strong>4. Keine eigene Cloud</strong>
+          Ihre Daten bleiben lokal auf Ihrem Gerät. Exportieren Sie jederzeit verschlüsselte <code>.whichfood</code>-Backups.
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Tarife &amp; Preise</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Funktion</th>
+            <th>FREE <span class="price-sub">(0,00 &euro;)</span></th>
+            <th>PREMIUM <br/><span class="price-tag">2,49 &euro; / Quartal</span> <span class="price-sub">oder 6,99 &euro; / Jahr</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Tägliche KI-Mahlzeitenscans</td>
+            <td>10 Scans / Tag</td>
+            <td><strong>Unbegrenzt</strong></td>
+          </tr>
+          <tr>
+            <td>Ernährungstagebuch &amp; Kalorien</td>
+            <td>24 Std. lokale Speicherung</td>
+            <td><strong>7 Tage</strong> (+ PDF-Export)</td>
+          </tr>
+          <tr>
+            <td>Körperprofil &amp; Tagesbedarf</td>
+            <td><span class="check">&#10003;</span></td>
+            <td><span class="check">&#10003;</span></td>
+          </tr>
+          <tr>
+            <td>Upload klinischer Laborbefunde</td>
+            <td><span class="cross">&#10005;</span></td>
+            <td><span class="check">&#10003;</span> <strong>(Unbegrenzte Befunde)</strong></td>
+          </tr>
+          <tr>
+            <td>Export klinischer Berichte (PDF / Excel)</td>
+            <td><span class="cross">&#10005;</span></td>
+            <td><span class="check">&#10003;</span></td>
+          </tr>
+          <tr>
+            <td>Portables Backup (<code>.whichfood</code>)</td>
+            <td><span class="cross">&#10005;</span></td>
+            <td><span class="check">&#10003;</span></td>
+          </tr>
+          <tr>
+            <td>Werbefreie Nutzung</td>
+            <td><span class="check">&#10003;</span></td>
+            <td><span class="check">&#10003;</span></td>
+          </tr>
+        </tbody>
+      </table>
+      <p style="font-size:0.9rem; color:#4b5563;">
+        <strong>Abrechnungs- &amp; Abo-Informationen:</strong> Der PREMIUM-Tarif ist als wiederkehrendes Abonnement für <strong>2,49 &euro; alle 3 Monate (vierteljährlich)</strong> oder <strong>6,99 &euro; pro Jahr (jährlich)</strong> erhältlich (zzgl./inkl. anfallender Mehrwertsteuer an der Kasse). Unser Bestellprozess wird über unseren autorisierten Online-Wiederverkäufer <strong>Paddle.com</strong> (Merchant of Record) abgewickelt. Abonnements verlängern sich automatisch, sofern sie nicht vor dem Verlängerungsdatum über den Link in Ihrer Paddle-E-Mail-Quittung oder per E-Mail an <strong>simcor.dev@gmail.com</strong> gekündigt werden.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>Allgemeine Geschäftsbedingungen (Terms of Service)</h2>
+      <div class="meta-box">
+        <strong>Zuletzt aktualisiert:</strong> Dezember 2026<br/>
+        <strong>Dienstanbieter:</strong> Simona Massaroni<br/>
+        <strong>Adresse:</strong> [BITTE VOLLSTÄNDIGE ADRESSE EINFÜGEN, ITALIEN]<br/>
+        <strong>USt-IdNr. (Partita IVA):</strong> [BITTE UST-IDNR. EINFÜGEN]<br/>
+        <strong>Support-E-Mail:</strong> <a href="mailto:simcor.dev@gmail.com">simcor.dev@gmail.com</a>
+      </div>
+      <h3>1. Leistungsbeschreibung</h3>
+      <p>WhichFood ist eine Informations- und Bildungssoftware, die künstliche Intelligenz nutzt, um Nährwerte anhand von Mahlzeitenfotos zu schätzen und Daten aus vom Nutzer hochgeladenen Laborbefunden lokal zu organisieren.</p>
+      <h3>2. Zahlungsabwicklung &amp; Merchant of Record</h3>
+      <p>Unser Bestellprozess wird von unserem Online-Wiederverkäufer <strong>Paddle.com</strong> durchgeführt. Paddle.com ist der Merchant of Record für alle unsere Bestellungen, übernimmt den Kundenservice für Zahlungsfragen und bearbeitet Rückgaben sowie Rückerstattungen.</p>
+      <h3>3. Automatische Verlängerung &amp; Kündigung</h3>
+      <ul>
+        <li>Sowohl das <strong>Quartalsabonnement (2,49 &euro;)</strong> als auch das <strong>Jahresabonnement (6,99 &euro;)</strong> verlängern sich am Ende jedes Abrechnungszeitraums automatisch, sofern sie nicht vor dem Verlängerungsdatum gekündigt werden.</li>
+        <li>Sie können Ihr Abonnement jederzeit über den Verwaltungslink in Ihrer Paddle-E-Mail-Quittung oder per E-Mail an <a href="mailto:simcor.dev@gmail.com">simcor.dev@gmail.com</a> kündigen.</li>
+        <li>Nach der Kündigung bleiben die PREMIUM-Funktionen bis zum Ende des bereits bezahlten Zeitraums aktiv; danach wird Ihr Konto automatisch auf den FREE-Tarif zurückgesetzt, ohne lokal gespeicherte Daten zu löschen.</li>
+      </ul>
+      <h3>4. Medizinischer Haftungsausschluss &amp; Zulässige Nutzung</h3>
+      <p>KI-generierte Nährwertberechnungen und Befundauszüge sind Schätzungen zu reinen Informationszwecken und <strong>stellen keine medizinische Beratung, Diagnose oder Behandlung dar</strong>. Die KI kann versteckte Allergene oder Kreuzkontaminationen nicht zuverlässig erkennen. Konsultieren Sie vor ernährungsbezogenen oder medizinischen Entscheidungen stets qualifiziertes medizinisches Fachpersonal. Eine rechtswidrige Nutzung des Dienstes ist untersagt.</p>
+    </section>
+
+    <section class="card">
+      <h2>Rückerstattungsrichtlinie (Refund Policy)</h2>
+      <ul>
+        <li><strong>14-tägige Geld-zurück-Garantie:</strong> Kunden haben Anspruch auf eine <strong>vollständige Rückerstattung innerhalb von 14 Tagen</strong> nach dem ersten Abonnementkauf, ohne Angabe von Gründen.</li>
+        <li><strong>Nachfolgende Abrechnungszeiträume:</strong> Nach Ablauf der ersten 14 Tage oder bei nachfolgenden Verlängerungszahlungen erfolgen keine anteiligen Rückerstattungen für ungenutzte Zeiträume, es sei denn, eine nachgewiesene schwerwiegende technische Störung verhindert die normale Nutzung des Dienstes.</li>
+        <li><strong>So beantragen Sie eine Rückerstattung:</strong> Nutzen Sie direkt den Link in Ihrer <strong>Paddle.com</strong>-E-Mail-Quittung oder schreiben Sie an <strong>simcor.dev@gmail.com</strong> unter Angabe Ihrer beim Kauf verwendeten E-Mail-Adresse.</li>
+      </ul>
+    </section>
+  </div>
+
+</main>
+
+<footer>
+  <p>
+    <a href="#pricing">Pricing</a> &bull;
+    <a href="#terms">Terms of Service</a> &bull;
+    <a href="#refund">Refund Policy</a> &bull;
+    <a href="privacy.html">Privacy Policy</a> &bull;
+    <a href="mailto:simcor.dev@gmail.com">simcor.dev@gmail.com</a>
+  </p>
+  <p style="margin-top:8px;">&copy; 2026 WhichFood &ndash; Simona Massaroni. All rights reserved.</p>
+</footer>
+
+<script>
+  function setLang(lang, btn) {
+    document.querySelectorAll('.lang-section').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.lang-btn').forEach(el => el.classList.remove('active'));
+    document.getElementById('lang-' + lang).classList.add('active');
+    if (btn) btn.classList.add('active');
+  }
+</script>
+</body>
+</html>
